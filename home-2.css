@@ -746,3 +746,9 @@ main { padding-top: 0; }
 /* keep the thumbnail row's space before hero-spot.js fills it, so nothing below jumps while the page loads */
 .hsp-thumbs { min-height: 116px; }
 @media (max-width: 600px) { .hsp-thumbs { min-height: 100px; } }
+
+/* partner tabs: square brand pictures shown whole (logo and text inside stay visible); the space above and below is filled
+   with a soft, blurred copy of the same picture so there are no empty bands */
+.pl-panel.ps .ps-fit img, .pl-panel.ps.on .ps-fit img { object-fit: contain; z-index: 1; }
+.ps-fit::before { content: ''; position: absolute; inset: -40px; background: var(--ps-bg) center / cover no-repeat; filter: blur(28px) saturate(1.1); opacity: .85; }
+@media (max-width: 980px) { .ps-photo.ps-fit { min-height: 0; width: 100%; height: auto; aspect-ratio: 1 / 1; align-self: start; } }
