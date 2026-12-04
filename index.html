@@ -302,10 +302,9 @@
 (function () {
   var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // navbar: hidden while the page is at the very top, slides in after a slight scroll
+  // navbar: shown from the start, together with the hero
   var hdr = document.getElementById('siteHeader'), heroEl = document.getElementById('spotlight');
-  function navCheck() { hdr.classList.toggle('stuck', window.scrollY > 60); }
-  window.addEventListener('scroll', navCheck, { passive: true }); window.addEventListener('resize', navCheck); navCheck();
+  hdr.classList.add('stuck');
 
   // partner side list
   var plt = document.querySelectorAll('#plList button'), plp = document.querySelectorAll('#plBody .pl-panel');
