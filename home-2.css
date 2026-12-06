@@ -759,3 +759,21 @@ main { padding-top: 0; }
   #spotlight .hero-inner { padding-top: 26px; padding-bottom: 30px; }
   #spotlight .hsp-stage { height: clamp(260px, min(32vw, 100vh - 300px), 450px); }
 }
+@media (min-width: 981px) {
+  /* the soft circles stay inside the hero (not cut by the navbar or the screen edge) */
+  #spotlight .hsp .ring-1 { width: 56%; left: 4%; top: -3%; }
+  #spotlight .hsp .ring-2 { width: 26%; right: 1%; top: 6%; }
+  /* smaller thumbnails, a longer soft fade at the end of the row so it reads as "more to scroll", not as cut off */
+  #spotlight .hsp-thumbs { gap: 10px; min-height: 104px; -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent); }
+  #spotlight .hsp-thumbs button { width: 88px; height: 88px; padding: 10px; border-radius: 16px; }
+}
+@media (min-width: 981px) {
+  /* a little breathing room between tall products and the navbar */
+  #spotlight .hsp-pic { height: calc(100% - 19cqw); }
+}
+/* thumbnail row: fade only the side that has more to scroll */
+.hsp-thumbs { -webkit-mask-image: none; mask-image: none; }
+.hsp-thumbs.more-right, #spotlight .hsp-thumbs.more-right { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.hsp-thumbs.more-left, #spotlight .hsp-thumbs.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%); mask-image: linear-gradient(90deg, transparent, #000 20%); }
+.hsp-thumbs.more-left.more-right, #spotlight .hsp-thumbs.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+@media (min-width: 981px) { #spotlight .hsp-thumbs:not(.more-left):not(.more-right) { -webkit-mask-image: none; mask-image: none; } }

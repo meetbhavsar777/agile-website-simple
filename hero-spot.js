@@ -36,6 +36,16 @@
     thumbs.appendChild(b);
   });
 
+  // soft fade on each end of the thumbnail row only while there is more to scroll that way
+  function edges() {
+    var max = thumbs.scrollWidth - thumbs.clientWidth;
+    thumbs.classList.toggle('more-left', thumbs.scrollLeft > 4);
+    thumbs.classList.toggle('more-right', thumbs.scrollLeft < max - 4);
+  }
+  thumbs.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', edges);
+  edges();
+
   var cur = 0, timer, held = false;
   function mark() {
     [].forEach.call(thumbs.children, function (b, i) {
