@@ -763,3 +763,15 @@ a.sx-tr:hover { background: #F5F8FE; } a.sx-tr:hover strong { color: var(--brand
   .hsp-stage .plinth::after { top: 9.5vw; }
   .hsp-pic { height: calc(100% - 11vw); margin-bottom: -8vw; }
 } }
+
+/* Application page top: same type as the home hero (Inter Tight, calmer spacing) with the second line in the serif italic accent */
+.ap-hero h1 { font-family: 'Inter Tight', 'Outfit', sans-serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -.03em; color: #0B1635; max-width: 13em; margin: 0 0 22px; }
+.ap-hero h1 .grad { display: block; margin-top: .06em; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor;
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.14em; line-height: 1; letter-spacing: -.012em; color: #2B4CB3; }
+.ap-hero .cat-sub { font-size: 17px; line-height: 1.7; color: #4B5768; max-width: 31em; }
+.ap-hero .btn-row { margin-top: 34px; gap: 14px; }
+.ap-hero .btn-row .btn-lg { height: 54px; padding: 0 28px; font-size: 15px; }
+.ap-hero .btn-line { background: rgba(255, 255, 255, .7); border-color: #D5DEEF; }
+.ap-hero .btn-line:hover { background: #fff; border-color: var(--brand); }
+.ap-photo { border-radius: 26px; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 60px rgba(13, 26, 69, .16); outline: 1px solid rgba(255, 255, 255, .7); outline-offset: -1px; }
+@media (max-width: 600px) { .ap-hero h1 { font-size: 34px; } .ap-hero .cat-sub { font-size: 16px; } }
