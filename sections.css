@@ -764,8 +764,8 @@ a.sx-tr:hover { background: #F5F8FE; } a.sx-tr:hover strong { color: var(--brand
   .hsp-pic { height: calc(100% - 11vw); margin-bottom: -8vw; }
 } }
 
-/* Application page top: clean sans heading (Inter Tight, calmer spacing), second line in plain brand blue */
-.ap-hero h1 { font-family: 'Inter Tight', 'Outfit', sans-serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -.03em; color: #0B1635; max-width: 13em; margin: 0 0 22px; }
+/* Application page top: heading in the site font (Outfit, like the section headings), second line in plain brand blue */
+.ap-hero h1 { font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -.02em; color: #0B1635; max-width: 13em; margin: 0 0 22px; }
 .ap-hero h1 .grad { display: block; margin-top: .06em; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor;
   font-family: inherit; font-style: normal; font-weight: 600; font-size: 1em; line-height: inherit; letter-spacing: inherit; color: #2B4CB3; }
 .ap-hero .cat-sub { font-size: 17px; line-height: 1.7; color: #4B5768; max-width: 31em; }
