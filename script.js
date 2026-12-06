@@ -112,7 +112,7 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.04 });
     revealEls.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
 

@@ -324,7 +324,7 @@
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
         var to = +e.target.dataset.count, t0 = performance.now();
-        (function tick(now) { var p = Math.min((now - t0) / 1400, 1); e.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+        (function tick(now) { var p = Math.min((now - t0) / 900, 1); e.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
       });
     }, { threshold: .6 });
     nums.forEach(function (n) { io.observe(n); });
@@ -339,7 +339,7 @@ import { animate, inView, scroll, stagger } from 'https://cdn.jsdelivr.net/npm/m
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.body.classList.add('motion-on');
-  const spring = { type: 'spring', stiffness: 120, damping: 18 };
+  const spring = { type: 'spring', stiffness: 260, damping: 28 };
   const clear = (els) => () => els.forEach((e) => { e.style.transform = ''; e.style.opacity = ''; });
 
   // reveal a group of elements once, then hand control back to CSS (so hover effects still work)
@@ -351,8 +351,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       inView(root, () => {
         const to = { opacity: [0, 1] };
         for (const k in from) to[k] = [from[k], k === 'scale' ? 1 : 0];
-        animate(els, to, { ...spring, delay: stagger(opts.gap ?? 0.08, { startDelay: opts.delay ?? 0 }) }).then(clear(els));
-      }, { amount: opts.amount ?? 0.2 });
+        animate(els, to, { ...spring, delay: stagger((opts.gap ?? 0.08) * 0.5, { startDelay: (opts.delay ?? 0) * 0.5 }) }).then(clear(els));
+      }, { amount: opts.amount ?? 0.08 });
     });
   }
 
@@ -372,7 +372,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // category icons pop with a springy bounce as their card arrives
   document.querySelectorAll('.kc-card').forEach((card, i) => {
     const ic = card.querySelector('.kc-ic');
-    inView(card, () => { animate(ic, { scale: [0, 1], rotate: [-30, 0] }, { type: 'spring', stiffness: 220, damping: 12, delay: 0.25 + (i % 3) * 0.08 }).then(clear([ic])); });
+    inView(card, () => { animate(ic, { scale: [0, 1], rotate: [-30, 0] }, { type: 'spring', stiffness: 220, damping: 12, delay: 0.1 + (i % 3) * 0.05 }).then(clear([ic])); });
   });
 
   // scroll-linked: progress bar, hero parallax, drifting photo

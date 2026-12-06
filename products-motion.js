@@ -6,7 +6,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 if (!reduce) {
-  const spring = { type: 'spring', stiffness: 130, damping: 18 };
+  const spring = { type: 'spring', stiffness: 260, damping: 28 };
   const all = (s, root = document) => [...root.querySelectorAll(s)];
   const clear = (els) => () => els.forEach((e) => { e.style.transform = ''; e.style.opacity = ''; e.style.filter = ''; });
 
@@ -19,7 +19,7 @@ if (!reduce) {
       inView(root, () => {
         const to = { opacity: [0, 1] };
         for (const k in from) to[k] = [from[k], k === 'scale' ? 1 : (k === 'filter' ? 'blur(0px)' : 0)];
-        animate(els, to, { ...spring, delay: stagger(opts.gap ?? 0.06, { startDelay: opts.delay ?? 0 }) }).then(clear(els));
+        animate(els, to, { ...spring, delay: stagger((opts.gap ?? 0.06) * 0.5, { startDelay: (opts.delay ?? 0) * 0.5 }) }).then(clear(els));
       }, { amount: opts.amount ?? 0.12 });
     });
   }
@@ -44,7 +44,7 @@ if (!reduce) {
     // on Partner / Application pages the coloured part wraps across lines, so it stays inline and only fades
     const wraps = !!h.closest('.sx-hero');
     words.forEach((w) => { if (!(wraps && w.classList.contains('grad'))) w.style.display = 'inline-block'; w.style.opacity = 0; });
-    animate(words, { opacity: [0, 1], y: [34, 0], filter: ['blur(8px)', 'blur(0px)'] }, { duration: 0.7, ease: [0.2, 0.8, 0.2, 1], delay: stagger(0.045) }).then(clear(words));
+    animate(words, { opacity: [0, 1], y: [34, 0], filter: ['blur(8px)', 'blur(0px)'] }, { duration: 0.45, ease: [0.2, 0.8, 0.2, 1], delay: stagger(0.025) }).then(clear(words));
   });
   reveal('.cat-hero .container', ':scope > .crumb, :scope > .eyebrow, :scope > .cat-sub, :scope > .cat-search, :scope > .cat-try', { y: 22 }, { gap: 0.07, delay: 0.25, amount: 0 });
   reveal('.pd-media', null, { scale: 0.9, y: 30 }, { amount: 0 });
@@ -107,7 +107,7 @@ if (!reduce) {
   all('.ctile').forEach((t, i) => {
     const pic = t.querySelector('.ct-pic img, .ct-pic svg[viewBox="0 0 32 32"]');
     if (!pic) return;
-    inView(t, () => { animate(pic, { scale: [0.6, 1], rotate: [-8, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 170, damping: 14, delay: 0.25 + (i % 3) * 0.07 }).then(clear([pic])); }, { amount: 0.3 });
+    inView(t, () => { animate(pic, { scale: [0.6, 1], rotate: [-8, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 260, damping: 20, delay: 0.1 + (i % 3) * 0.04 }).then(clear([pic])); }, { amount: 0.3 });
   });
 
   // ---------- scroll-linked: progress line and a slow drift on the page-top background

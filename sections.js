@@ -36,7 +36,7 @@
         var on = p.id === id, was = p.classList.contains('on');
         p.classList.toggle('on', on);
         if (on && !was && !calm && p.animate) [].forEach.call(p.querySelectorAll('.sv-main > *, .sv-main li'), function (el, i) {
-          el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120 + i * 35, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+          el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 40 + i * 20, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
         });
       });
       if (scroll) svx.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });

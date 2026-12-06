@@ -125,11 +125,11 @@
     var s = source.getBoundingClientRect(), t = card.getBoundingClientRect();
     var from = 'translate(' + (s.left + s.width / 2 - (t.left + t.width / 2)) + 'px,' + (s.top + s.height / 2 - (t.top + t.height / 2)) + 'px) scale(' + (s.width / t.width) + ',' + (s.height / t.height) + ') rotateY(0deg)';
     var to = 'translate(0,0) scale(1,1) rotateY(180deg)';
-    var timing = { duration: reduce ? 1 : 850, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'both' };
+    var timing = { duration: reduce ? 1 : 600, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'both' };
     card.animate([{ transform: from }, { transform: 'translate(0,-20px) scale(.8,.8) rotateY(95deg)', offset: .5 }, { transform: to }], timing);
-    wrap.animate([{ backgroundColor: 'rgba(10,20,56,0)' }, { backgroundColor: 'rgba(10,20,56,.62)' }], { duration: reduce ? 1 : 500, fill: 'both' });
+    wrap.animate([{ backgroundColor: 'rgba(10,20,56,0)' }, { backgroundColor: 'rgba(10,20,56,.62)' }], { duration: reduce ? 1 : 350, fill: 'both' });
     source.style.visibility = 'hidden';
-    [].forEach.call(info.children, function (ch, i) { ch.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: reduce ? 1 : 450, delay: reduce ? 0 : 480 + i * 60, fill: 'both', easing: 'ease-out' }); });
+    [].forEach.call(info.children, function (ch, i) { ch.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: reduce ? 1 : 320, delay: reduce ? 0 : 320 + i * 40, fill: 'both', easing: 'ease-out' }); });
 
     function close() {
       if (!fx) return;
