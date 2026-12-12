@@ -777,3 +777,6 @@ main { padding-top: 0; }
 .hsp-thumbs.more-left, #spotlight .hsp-thumbs.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%); mask-image: linear-gradient(90deg, transparent, #000 20%); }
 .hsp-thumbs.more-left.more-right, #spotlight .hsp-thumbs.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 @media (min-width: 981px) { #spotlight .hsp-thumbs:not(.more-left):not(.more-right) { -webkit-mask-image: none; mask-image: none; } }
+
+/* About section: the team photo is a tall picture, keep the four people centred in the wide frame */
+.ab2-photo img[src*="team-4"] { object-position: 50% 52%; }
