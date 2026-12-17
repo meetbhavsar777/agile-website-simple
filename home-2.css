@@ -780,3 +780,4 @@ main { padding-top: 0; }
 
 /* About section: the team photo is a tall picture, keep the four people centred in the wide frame */
 .ab2-photo img[src*="team-4"] { object-position: 50% 52%; }
+.ab2-photo img[src*="team-5"] { object-position: 50% 62%; }
