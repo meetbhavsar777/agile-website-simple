@@ -1,0 +1,72 @@
+/* Mobile menu (phones and tablets, up to 980px): full-height panel under the navbar,
+   tap a section to open its list, "Request a quote" and email at the bottom. */
+.mnav-foot, .mnav-only { display: none; }
+
+@media (max-width: 980px) {
+  html.mnav-lock, html.mnav-lock body { overflow: hidden; }
+  .site-header.mnav-on { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 #EEF2FA; }
+
+  #mainNav {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; bottom: auto;
+    height: calc(100vh - var(--mnav-h, 68px));
+    height: calc(100dvh - var(--mnav-h, 68px));
+    max-height: none; margin: 0;
+    padding: 6px 22px calc(22px + env(safe-area-inset-bottom));
+    background: #fff; border: 0; border-radius: 0; box-shadow: none;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  #mainNav.open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease; }
+
+  /* main rows */
+  #mainNav > .nav-link, #mainNav .nav-item > .nav-link {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 58px; padding: 0 2px; margin: 0;
+    font-family: 'Outfit', system-ui, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: -.01em;
+    color: #0B1635; border-bottom: 1px solid #EEF2FA; background: none;
+  }
+  #mainNav .nav-link::after { display: none; }
+  #mainNav .nav-item { display: block; position: static; }
+  #mainNav .nav-item .nav-link svg {
+    display: block; flex: none; width: 13px; height: 13px; margin: 0;
+    color: #6B7894; transform: none; transition: transform .25s ease;
+  }
+  #mainNav .nav-item:hover > .nav-link, #mainNav .nav-item:focus-within > .nav-link { color: #0B1635; }
+  #mainNav .nav-item.sub-open > .nav-link { color: #213A82; border-bottom-color: transparent; }
+  #mainNav .nav-item.sub-open > .nav-link svg { transform: rotate(180deg); color: #213A82; }
+
+  /* sub-lists: closed until tapped */
+  #mainNav .dropdown, #mainNav .dropdown.two {
+    display: grid; grid-template-columns: 1fr; gap: 2px;
+    position: static; min-width: 0; margin: 0; padding: 0;
+    opacity: 1; visibility: visible; transform: none;
+    border: 0; border-radius: 0; background: none; box-shadow: none;
+    max-height: 0; overflow: hidden; transition: max-height .28s ease, padding .28s ease;
+  }
+  #mainNav .nav-item.sub-open > .dropdown { max-height: 1000px; padding: 0 0 12px; border-bottom: 1px solid #EEF2FA; }
+  #mainNav .dropdown a, #mainNav .dropdown .dd-all {
+    display: block; margin: 0; padding: 11px 14px; border: 0; border-radius: 10px;
+    font-size: 15.5px; font-weight: 400; line-height: 1.35; color: #3B4A68; white-space: normal; background: none;
+  }
+  #mainNav .dropdown .dd-all, #mainNav .dropdown .mnav-only { display: block; font-weight: 600; color: #213A82; }
+  #mainNav .dropdown a:hover, #mainNav .dropdown a:active { background: #F2F5FC; color: #213A82; }
+
+  /* bottom: quote button and email */
+  #mainNav .mnav-foot { display: grid; gap: 14px; margin-top: auto; padding-top: 26px; }
+  #mainNav .mnav-cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    height: 52px; border-radius: 14px; background: #213A82; color: #fff;
+    font-size: 16px; font-weight: 600; letter-spacing: .01em;
+  }
+  #mainNav .mnav-cta svg { width: 16px; height: 16px; }
+  #mainNav .mnav-cta:active { background: #1A2F6C; }
+  #mainNav .mnav-cta[hidden] { display: none; }
+  #mainNav .mnav-mail { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 14px; }
+  #mainNav .mnav-mail a { color: #5B6886; }
+}
+
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+  #mainNav, #mainNav.open, #mainNav .dropdown, #mainNav .nav-item .nav-link svg { transition: none; }
+}
